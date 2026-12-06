@@ -28,8 +28,8 @@ android {
         applicationId = "com.supernova.launcher"
         minSdk = 28
         targetSdk = 36
-        versionCode = 31
-        versionName = "v0.3.1"
+        versionCode = 32
+        versionName = "v0.3.2"
         // For app/src/androidTest (SmokeTest): read its warning before
         // running it on a phone in use.
         testInstrumentationRunner = "com.supernova.launcher.LauncherTestRunner"
@@ -76,6 +76,15 @@ android {
     // language of res/values is named in res/resources.properties.
     androidResources {
         generateLocaleConfig = true
+    }
+
+    // Settings > Language (AppLanguage) can switch to any language the app
+    // ships, so a Play bundle must keep them all in every install rather
+    // than only the phone's.
+    bundle {
+        language {
+            enableSplit = false
+        }
     }
 
     // No Google-encrypted dependency report in the APK signing block: F-Droid's
